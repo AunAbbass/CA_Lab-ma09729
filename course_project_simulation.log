@@ -1,0 +1,35 @@
+#-----------------------------------------------------------
+# xsim v2020.1 (64-bit)
+# SW Build 2902540 on Wed May 27 19:54:49 MDT 2020
+# IP Build 2902112 on Wed May 27 22:43:36 MDT 2020
+# Start of session at: Wed Nov 25 15:02:52 2026
+# Process ID: 24452
+# Current directory: C:/Users/Hp/Documents/Codex/2026-11-20/so/work/course_sim_run
+# Command line: xsim.exe -log course_project_simulation.log -mode tcl -source {xsim.dir/CourseProject_tb/xsim_script.tcl}
+# Log file: C:/Users/Hp/Documents/Codex/2026-11-20/so/work/course_sim_run/course_project_simulation.log
+# Journal file: C:/Users/Hp/Documents/Codex/2026-11-20/so/work/course_sim_run\xsim.jou
+#-----------------------------------------------------------
+source xsim.dir/CourseProject_tb/xsim_script.tcl
+# xsim {CourseProject_tb} -autoloadwcfg -tclbatch {capture_course_project.tcl}
+Vivado Simulator 2020.1
+Time resolution is 1 ps
+source capture_course_project.tcl
+## open_vcd course_project.vcd
+## set signals [list task1_reset task1_switches task1_leds task1_verified \
+##     first_display_cycles second_display_cycles \
+##     task2_clk task2_reset task2_leds task2_verified \
+##     committed_pc committed_instruction committed_value \
+##     lui_verified auipc_verified lbu_verified frame_verified return_verified \
+##     last_lui_value last_auipc_value last_lbu_value sp ra s0 a0 saved_ra saved_s0 stack_data]
+## foreach signal $signals {
+##     log_vcd /CourseProject_tb/$signal
+## }
+## run all
+PASS Task 2a/2b simulation: LUI/AUIPC/LBU, 2 calls, 2 returns, 5 checked writebacks; LED=000f
+PASS Task 1: idle, 2 -> 1 -> 0, hold and rearm; measured delays 500006 and 500006 CPU cycles
+PASS CourseProject_tb
+$finish called at time : 1000112501 ns : File "C:/Users/Hp/Documents/Codex/2026-11-20/so/work/course_project/sim/CourseProject_tb.sv" Line 217
+run: Time (s): cpu = 00:00:02 ; elapsed = 00:00:07 . Memory (MB): peak = 939.250 ; gain = 0.047
+## close_vcd
+## quit
+INFO: [Common 17-206] Exiting xsim at Wed Nov 25 15:03:07 2026...

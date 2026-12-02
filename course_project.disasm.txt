@@ -1,0 +1,126 @@
+
+course_project.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text.task1:
+
+00000000 <task1_start>:
+   0:	10000113          	addi	sp,zero,256
+   4:	20000413          	addi	s0,zero,512
+   8:	10000493          	addi	s1,zero,256
+   c:	0004a023          	sw	zero,0(s1)
+
+00000010 <wait_loop>:
+  10:	00042283          	lw	t0,0(s0)
+  14:	01129293          	slli	t0,t0,0x11
+  18:	0112d293          	srli	t0,t0,0x11
+  1c:	fe028ae3          	beq	t0,zero,10 <wait_loop>
+  20:	00028513          	addi	a0,t0,0
+  24:	018000ef          	jal	ra,3c <countdown_sub>
+
+00000028 <wait_clear>:
+  28:	00042283          	lw	t0,0(s0)
+  2c:	01129293          	slli	t0,t0,0x11
+  30:	0112d293          	srli	t0,t0,0x11
+  34:	fe029ae3          	bne	t0,zero,28 <wait_clear>
+  38:	fd9ff06f          	jal	zero,10 <wait_loop>
+
+0000003c <countdown_sub>:
+  3c:	ff010113          	addi	sp,sp,-16
+  40:	00112623          	sw	ra,12(sp)
+  44:	01212423          	sw	s2,8(sp)
+  48:	00050913          	addi	s2,a0,0
+
+0000004c <count_loop>:
+  4c:	0124a023          	sw	s2,0(s1)
+  50:	7a100313          	addi	t1,zero,1953
+  54:	00731313          	slli	t1,t1,0x7
+  58:	01030313          	addi	t1,t1,16
+
+0000005c <delay_loop>:
+  5c:	fff30313          	addi	t1,t1,-1
+  60:	fe031ee3          	bne	t1,zero,5c <delay_loop>
+  64:	fff90913          	addi	s2,s2,-1
+  68:	fe0912e3          	bne	s2,zero,4c <count_loop>
+  6c:	0004a023          	sw	zero,0(s1)
+  70:	00812903          	lw	s2,8(sp)
+  74:	00c12083          	lw	ra,12(sp)
+  78:	01010113          	addi	sp,sp,16
+  7c:	00008067          	jalr	zero,0(ra)
+
+Disassembly of section .text.task2:
+
+00000400 <task2_start>:
+ 400:	10000113          	addi	sp,zero,256
+ 404:	35a00413          	addi	s0,zero,858
+ 408:	123452b7          	lui	t0,0x12345
+ 40c:	12300313          	addi	t1,zero,291
+ 410:	00831313          	slli	t1,t1,0x8
+ 414:	04536313          	ori	t1,t1,69
+ 418:	00c31313          	slli	t1,t1,0xc
+ 41c:	04629263          	bne	t0,t1,460 <failed>
+
+00000420 <auipc_test>:
+ 420:	00001297          	auipc	t0,0x1
+ 424:	0040036f          	jal	t1,428 <pc_check>
+
+00000428 <pc_check>:
+ 428:	ff830313          	addi	t1,t1,-8
+ 42c:	00100393          	addi	t2,zero,1
+ 430:	00c39393          	slli	t2,t2,0xc
+ 434:	00730333          	add	t1,t1,t2
+ 438:	02629463          	bne	t0,t1,460 <failed>
+ 43c:	00500513          	addi	a0,zero,5
+ 440:	034000ef          	jal	ra,474 <sum_checked>
+
+00000444 <after_sum>:
+ 444:	00f00293          	addi	t0,zero,15
+ 448:	00551c63          	bne	a0,t0,460 <failed>
+ 44c:	10000293          	addi	t0,zero,256
+ 450:	00511863          	bne	sp,t0,460 <failed>
+ 454:	35a00293          	addi	t0,zero,858
+ 458:	00541463          	bne	s0,t0,460 <failed>
+ 45c:	0100006f          	jal	zero,46c <display>
+
+00000460 <failed>:
+ 460:	0de00513          	addi	a0,zero,222
+ 464:	00851513          	slli	a0,a0,0x8
+ 468:	0ad56513          	ori	a0,a0,173
+
+0000046c <display>:
+ 46c:	10a02023          	sw	a0,256(zero) # 100 <delay_loop+0xa4>
+
+00000470 <hold>:
+ 470:	0000006f          	jal	zero,470 <hold>
+
+00000474 <sum_checked>:
+ 474:	ff010113          	addi	sp,sp,-16
+ 478:	00112623          	sw	ra,12(sp)
+ 47c:	00812423          	sw	s0,8(sp)
+ 480:	f8000293          	addi	t0,zero,-128
+ 484:	00829293          	slli	t0,t0,0x8
+ 488:	00512023          	sw	t0,0(sp)
+ 48c:	00114403          	lbu	s0,1(sp)
+ 490:	08000313          	addi	t1,zero,128
+ 494:	00641663          	bne	s0,t1,4a0 <bad_byte>
+ 498:	01c000ef          	jal	ra,4b4 <sum_to_n>
+ 49c:	0080006f          	jal	zero,4a4 <restore>
+
+000004a0 <bad_byte>:
+ 4a0:	fff00513          	addi	a0,zero,-1
+
+000004a4 <restore>:
+ 4a4:	00812403          	lw	s0,8(sp)
+ 4a8:	00c12083          	lw	ra,12(sp)
+ 4ac:	01010113          	addi	sp,sp,16
+ 4b0:	00008067          	jalr	zero,0(ra)
+
+000004b4 <sum_to_n>:
+ 4b4:	00050293          	addi	t0,a0,0
+ 4b8:	00000513          	addi	a0,zero,0
+
+000004bc <sum_loop>:
+ 4bc:	00550533          	add	a0,a0,t0
+ 4c0:	fff28293          	addi	t0,t0,-1 # 141f <sum_loop+0xf63>
+ 4c4:	fe029ce3          	bne	t0,zero,4bc <sum_loop>
+ 4c8:	00008067          	jalr	zero,0(ra)

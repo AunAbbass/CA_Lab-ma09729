@@ -1,0 +1,51 @@
+Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2020.1 (win64) Build 2902540 Wed May 27 19:54:49 MDT 2020
+| Date         : Wed Nov 25 15:08:45 2026
+| Host         : elitebook running 64-bit major release  (build 9200)
+| Command      : report_clocks -file C:/Users/Hp/Documents/Codex/2026-11-20/so/work/course_project/results/clocks.rpt
+| Design       : Basys3Top
+| Device       : 7a35t-cpg236
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+----------------------------------------------------------------------------------------------------------------------
+
+Clock Report
+
+
+Attributes
+  P: Propagated
+  G: Generated
+  A: Auto-derived
+  R: Renamed
+  V: Virtual
+  I: Inverted
+  S: Pin phase-shifted with Latency mode
+
+Clock    Period(ns)  Waveform(ns)     Attributes  Sources
+sys_clk  10.000      {0.000 5.000}    P           {clk}
+cpu_clk  1000.000    {0.000 500.000}  P,G         {cpu_clock_buffer/O}
+
+
+====================================================
+Generated Clocks
+====================================================
+
+Generated Clock     : cpu_clk
+Master Source       : clk
+Master Clock        : sys_clk
+Divide By           : 100
+Generated Sources   : {cpu_clock_buffer/O}
+
+
+
+====================================================
+User Uncertainty
+====================================================
+
+
+
+====================================================
+User Jitter
+====================================================
+
+

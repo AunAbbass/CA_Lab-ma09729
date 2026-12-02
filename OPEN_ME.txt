@@ -1,0 +1,62 @@
+COURSE PROJECT  |  COMPUTER ARCHITECTURE LAB
+Mohammed Aun Abbas (ma09729) and Inshall Abbas (sa11230), Section T3
+
+Open course_project.xpr in Vivado 2020.1 after extracting the entire ZIP.
+The project targets the Basys 3 (xc7a35tcpg236-1). Keep the source folders
+beside the XPR so Vivado can find the Verilog, testbenches and ROM image.
+The Course Project Report PDF is the report for the assignment after Lab 11.
+
+DEMONSTRATE ON A BASYS 3
+
+1. Connect the powered board, open Hardware Manager in Vivado, and select
+   Open Target > Auto Connect. Program the FPGA with results/Basys3Top.bit.
+2. Task 1. Set SW15 and the count switches low. Press and release the center
+   button. Turn on SW1. The LEDs show 2, then 1, then 0, about half a second
+   apart. Clear SW1 before selecting another count. The count is the unsigned
+   binary value of SW14:0. Set just one switch to demonstrate a small count.
+3. Tasks 2a and 2b. Set SW15 high and press and release the center button.
+   LED3:0 light up (0x000F, decimal 15) after the sum, stack and instruction
+   checks pass. 0xDEAD indicates a failed check. The display is held until reset.
+4. Switch between tasks by setting SW15 and pressing the center button again.
+
+SIMULATE IN VIVADO
+
+Run Simulation > Run Behavioral Simulation. The default top CourseProject_tb
+executes both programs and checks the real assembly delay against the 1 MHz
+CPU clock. Run All if needed. The transcript ends in PASS CourseProject_tb.
+To verify the board clock and reset selection, set BoardClock_tb as the
+simulation top and Run All. It checks a 1,000 ns period and both boot addresses.
+
+REBUILD
+
+Basys3Top is the synthesis top. Use the Vivado Flow Navigator to run synthesis,
+implementation and Generate Bitstream, or run from the project directory:
+  vivado -mode batch -source build_fpga.tcl
+build_fpga.tcl writes the bitstream and implementation reports to results/.
+create_project.tcl opens the project or recreates it if its XPR is absent.
+Both assembly sources, the linked disassembly and the ROM image are in programs/.
+See programs/README.txt for the GNU RISC-V toolchain and ROM build command.
+The included ROM image lets you simulate and synthesize without an assembler.
+
+FILES
+
+src/          Processor RTL and the 100 MHz to 1 MHz board clock wrapper
+constraints/  Basys 3 pin map and timing constraints
+sim/          Self-checking program and board testbenches
+programs/     Assembly sources, linker script and ROM build tool
+results/      XSim traces and logs, Vivado reports and generated bitstream
+docs/         Processor RTL schematic
+
+The measured simulations and FPGA build were run in Vivado 2020.1.
+Physical FPGA programming and LED observation are the remaining demo steps.
+
+GIT HISTORY
+
+The archive includes course-project.bundle with the local course-project
+commits based on Lab 10 commit a2fcb7c in CA_Lab-ma09729. To import them,
+open a terminal in your existing Git checkout and run the following two
+commands with the bundle's extracted path:
+  git fetch "C:/path/to/course-project.bundle" course-project
+  git switch -c course-project FETCH_HEAD
+The imported branch adds CourseProject/ to the repository. It is ready for
+review before your group publishes its course submission.
